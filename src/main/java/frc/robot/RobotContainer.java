@@ -16,7 +16,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 
@@ -46,8 +46,8 @@ public class RobotContainer {
     
     private final Telemetry logger = new Telemetry(MaxSpeed);
 
-    private final CommandXboxController joystick = new CommandXboxController(0);
-    private final CommandXboxController operator = new CommandXboxController(1);
+    private final CommandPS5Controller joystick = new CommandPS5Controller(0);
+    private final CommandPS5Controller operator = new CommandPS5Controller(1);
 
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
@@ -85,35 +85,35 @@ public class RobotContainer {
             drivetrain.applyRequest(() -> idle).ignoringDisable(true)
         );
 
-        joystick.a().whileTrue(drivetrain.applyRequest(() -> brake));
-        joystick.b().whileTrue(drivetrain.applyRequest(() ->
+        joystick.cross().whileTrue(drivetrain.applyRequest(() -> brake));
+        joystick.circle().whileTrue(drivetrain.applyRequest(() ->
             point.withModuleDirection(new Rotation2d(-joystick.getLeftY(), -joystick.getLeftX()))
         ));
         
         // Run SysId routines when holding back/start and X/Y.
         // Note that each routine should be run exactly once in a single log.
-        joystick.back().and(joystick.y()).whileTrue(drivetrain.sysIdDynamic(Direction.kForward));
-        joystick.back().and(joystick.x()).whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
-        joystick.start().and(joystick.y()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
-        joystick.start().and(joystick.x()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
+        joystick.create().and(joystick.triangle()).whileTrue(drivetrain.sysIdDynamic(Direction.kForward));
+        joystick.create().and(joystick.square()).whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
+        joystick.options().and(joystick.triangle()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
+        joystick.options().and(joystick.square()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
 
         // Reset the field-centric heading on left bumper press.
-        joystick.x().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
+        joystick.square().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
        
-        joystick.y().toggleOnTrue(drivetrain.applyRequest(() ->
+        joystick.triangle().toggleOnTrue(drivetrain.applyRequest(() ->
                 roboDrivCentric.withVelocityX(-joystick.getLeftY() * MaxSpeed) // Drive forward with negative Y (forward)
                     .withVelocityY(-joystick.getLeftX() * MaxSpeed) // Drive left with negative X (left)
                     .withRotationalRate(-joystick.getRightX() * MaxAngularRate) // Drive counterclockwise with negative X (left)
             )
         );
 
-        joystick.leftTrigger()
+        joystick.L2()
             .onTrue(new InstantCommand(()-> setMaxSpeed(true)))
             .onFalse(new InstantCommand(()-> setMaxSpeed(false)));
         
 
         /* launcher */
-            operator.a()
+            operator.cross()
             .onTrue(new LauncherTurn(l_Launch, true))
             .onFalse(new LauncherTurn(l_Launch, true));
 
@@ -122,7 +122,7 @@ public class RobotContainer {
                 .onFalse(new ConveyerTurn (l_Launch,0.0));
 
         /* index */
-            operator.rightBumper()
+            operator.R1()
                 .onTrue(new InstantCommand(() ->
                 i_index.setIndexerSpeed(Constants.IndexerConstants.kIndexMotorSpeed)
                ))
@@ -130,7 +130,7 @@ public class RobotContainer {
                 i_index.setIndexerSpeed(0)
                ));
 
-            operator.rightTrigger()
+            operator.R2()
               .onTrue(new InstantCommand(() ->
                 i_index.setIndexerSpeed(-Constants.IndexerConstants.kIndexMotorSpeed)
                ))
@@ -139,7 +139,7 @@ public class RobotContainer {
                ));
         
         /* intake  */
-            operator.leftBumper()
+            operator.L1()
              .onTrue(new InstantCommand(() ->
                 i_intake.setIntakeSpeed(Constants.IntakeConstants.kUpperIntakeMotorSpeed, Constants.IntakeConstants.kLowerIntakeMotorSpeed) 
                 ))
@@ -147,7 +147,7 @@ public class RobotContainer {
                 i_intake.setIntakeSpeed(0.0, 0.0)
              ));
            
-             operator.leftTrigger()
+             operator.L2()
              .onTrue(new InstantCommand(() ->
                 i_intake.setIntakeSpeed(-Constants.IntakeConstants.kUpperIntakeMotorSpeed,-Constants.IntakeConstants.kLowerIntakeMotorSpeed) 
                 ))
@@ -156,7 +156,7 @@ public class RobotContainer {
              ));
 
              
-            operator.x()
+            operator.square()
             .onTrue(new InstantCommand(() ->
                 i_intake.turnDegrees(Constants.IntakeConstants.kRotatingMotorDegree)
                 ))
@@ -164,7 +164,7 @@ public class RobotContainer {
                 i_intake.turnDegrees(0.0)
                 ));
                 
-            operator.y()
+            operator.triangle()
             .onTrue(new InstantCommand(() ->
                 i_intake.turnDegrees(-Constants.IntakeConstants.kRotatingMotorDegree)
                 ))
