@@ -47,7 +47,7 @@ public class RobotContainer {
     private final Telemetry logger = new Telemetry(MaxSpeed);
 
     private final CommandXboxController joystick = new CommandXboxController(0);
-    private final CommandXboxController operator = new CommandXboxController(1);
+    // private final CommandXboxController operator = new CommandXboxController(1);
 
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
@@ -112,65 +112,65 @@ public class RobotContainer {
             .onFalse(new InstantCommand(()-> setMaxSpeed(false)));
         
 
-        /* launcher */
-            operator.a()
-            .onTrue(new LauncherTurn(l_Launch, true))
-            .onFalse(new LauncherTurn(l_Launch, true));
+        // /* launcher */
+        //     operator.a()
+        //     .onTrue(new LauncherTurn(l_Launch, true))
+        //     .onFalse(new LauncherTurn(l_Launch, true));
 
-            operator.pov(0)
-                .onTrue(new ConveyerTurn (l_Launch,Constants.LauncherConstants.ConveyerMotorSpeedRpm))
-                .onFalse(new ConveyerTurn (l_Launch,0.0));
+        //     operator.pov(0)
+        //         .onTrue(new ConveyerTurn (l_Launch,Constants.LauncherConstants.ConveyerMotorSpeedRpm))
+        //         .onFalse(new ConveyerTurn (l_Launch,0.0));
 
-        /* index */
-            operator.rightBumper()
-                .onTrue(new InstantCommand(() ->
-                i_index.setIndexerSpeed(Constants.IndexerConstants.kIndexMotorSpeed)
-               ))
-               .onFalse(new InstantCommand(() ->
-                i_index.setIndexerSpeed(0)
-               ));
+        // /* index */
+        //     operator.rightBumper()
+        //         .onTrue(new InstantCommand(() ->
+        //         i_index.setIndexerSpeed(Constants.IndexerConstants.kIndexMotorSpeed)
+        //        ))
+        //        .onFalse(new InstantCommand(() ->
+        //         i_index.setIndexerSpeed(0)
+        //        ));
 
-            operator.rightTrigger()
-              .onTrue(new InstantCommand(() ->
-                i_index.setIndexerSpeed(-Constants.IndexerConstants.kIndexMotorSpeed)
-               ))
-               .onFalse(new InstantCommand(() ->
-                i_index.setIndexerSpeed(0)
-               ));
+        //     operator.rightTrigger()
+        //       .onTrue(new InstantCommand(() ->
+        //         i_index.setIndexerSpeed(-Constants.IndexerConstants.kIndexMotorSpeed)
+        //        ))
+        //        .onFalse(new InstantCommand(() ->
+        //         i_index.setIndexerSpeed(0)
+        //        ));
         
-        /* intake  */
-            operator.leftBumper()
-             .onTrue(new InstantCommand(() ->
-                i_intake.setIntakeSpeed(Constants.IntakeConstants.kUpperIntakeMotorSpeed, Constants.IntakeConstants.kLowerIntakeMotorSpeed) 
-                ))
-             .onFalse(new InstantCommand(() ->
-                i_intake.setIntakeSpeed(0.0, 0.0)
-             ));
+        // /* intake  */
+        //     operator.leftBumper()
+        //      .onTrue(new InstantCommand(() ->
+        //         i_intake.setIntakeSpeed(Constants.IntakeConstants.kUpperIntakeMotorSpeed, Constants.IntakeConstants.kLowerIntakeMotorSpeed) 
+        //         ))
+        //      .onFalse(new InstantCommand(() ->
+        //         i_intake.setIntakeSpeed(0.0, 0.0)
+        //      ));
            
-             operator.leftTrigger()
-             .onTrue(new InstantCommand(() ->
-                i_intake.setIntakeSpeed(-Constants.IntakeConstants.kUpperIntakeMotorSpeed,-Constants.IntakeConstants.kLowerIntakeMotorSpeed) 
-                ))
-             .onFalse(new InstantCommand(() ->
-                i_intake.setIntakeSpeed(0.0, 0.0)
-             ));
+        //      operator.leftTrigger()
+        //      .onTrue(new InstantCommand(() ->
+        //         i_intake.setIntakeSpeed(-Constants.IntakeConstants.kUpperIntakeMotorSpeed,-Constants.IntakeConstants.kLowerIntakeMotorSpeed) 
+        //         ))
+        //      .onFalse(new InstantCommand(() ->
+        //         i_intake.setIntakeSpeed(0.0, 0.0)
+        //      ));
 
              
-            operator.x()
-            .onTrue(new InstantCommand(() ->
-                i_intake.turnDegrees(Constants.IntakeConstants.kRotatingMotorDegree)
-                ))
-            .onFalse(new InstantCommand(() ->
-                i_intake.turnDegrees(0.0)
-                ));
+        //     operator.x()
+        //     .onTrue(new InstantCommand(() ->
+        //         i_intake.turnDegrees(Constants.IntakeConstants.kRotatingMotorDegree)
+        //         ))
+        //     .onFalse(new InstantCommand(() ->
+        //         i_intake.turnDegrees(0.0)
+        //         ));
                 
-            operator.y()
-            .onTrue(new InstantCommand(() ->
-                i_intake.turnDegrees(-Constants.IntakeConstants.kRotatingMotorDegree)
-                ))
-            .onFalse(new InstantCommand(() ->
-                i_intake.turnDegrees(0.0)
-                ));
+        //     operator.y()
+        //     .onTrue(new InstantCommand(() ->
+        //         i_intake.turnDegrees(-Constants.IntakeConstants.kRotatingMotorDegree)
+        //         ))
+        //     .onFalse(new InstantCommand(() ->
+        //         i_intake.turnDegrees(0.0)
+        //         ));
                        
         drivetrain.registerTelemetry(logger::telemeterize);
 
